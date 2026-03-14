@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>[YOUR GYM NAME] — Elite Fitness Club · DEMO</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#080808;
+  --black2:#0F0F0F;
+  --black3:#161616;
+  --black4:#1E1E1E;
+  --gold:#C9A84C;
+  --gold-lt:#E8C96A;
+  --gold-dk:#8A6A20;
+  --cream:#F5ECD7;
+  --muted:#888880;
+  --white:#FFFFFF;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--cream);font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,168,76,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.12s ease,width 0.3s,height 0.3s;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--gold-dk);}
+
+/* NAV */
+nav{
+  position:fixed;top:40px;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:28px 64px;
+  background:linear-gradient(to bottom,rgba(8,8,8,0.97) 0%,transparent 100%);
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:26px;letter-spacing:8px;color:var(--gold);text-transform:uppercase;
+}
+.logo span{font-style:italic;color:var(--gold-lt);}
+.nav-links{display:flex;gap:44px;list-style:none;}
+.nav-links a{
+  color:var(--cream);text-decoration:none;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:400;
+  opacity:0.6;transition:opacity 0.3s,color 0.3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+  background:var(--gold);transition:width 0.3s;
+}
+.nav-links a:hover{opacity:1;color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{
+  background:transparent;border:1px solid var(--gold);color:var(--gold);
+  padding:11px 28px;font-family:'Outfit',sans-serif;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  cursor:none;transition:all 0.4s;font-weight:500;
+}
+.nav-cta:hover{background:var(--gold);color:var(--black);}
+
+/* HERO */
+.hero{
+  height:100vh;position:relative;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 60%, rgba(201,168,76,0.07) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 20%, rgba(201,168,76,0.04) 0%,transparent 60%),
+    linear-gradient(180deg,#080808 0%,#0F0D08 50%,#080808 100%);
+}
+/* animated gold particles */
+.particles{position:absolute;inset:0;overflow:hidden;}
+.particle{
+  position:absolute;width:2px;height:2px;
+  background:var(--gold);border-radius:50%;opacity:0;
+  animation:float-up linear infinite;
+}
+@keyframes float-up{
+  0%{transform:translateY(0) translateX(0);opacity:0;}
+  10%{opacity:0.8;}
+  90%{opacity:0.2;}
+  100%{transform:translateY(-100vh) translateX(var(--drift));opacity:0;}
+}
+/* diagonal line texture */
+.hero-lines{
+  position:absolute;inset:0;opacity:0.04;
+  background-image:repeating-linear-gradient(
+    -45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%
+  );
+  background-size:14px 14px;
+}
+.hero-content{position:relative;text-align:center;z-index:2;}
+.hero-eyebrow{
+  font-size:10px;letter-spacing:8px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:28px;
+  opacity:0;animation:fadeUp 1s 0.2s forwards;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(80px,13vw,160px);
+  font-weight:900;line-height:0.88;
+  letter-spacing:-2px;
+  opacity:0;animation:fadeUp 1s 0.4s forwards;
+}
+.hero-title .line1{display:block;color:var(--white);}
+.hero-title .line2{display:block;color:var(--gold);font-style:italic;}
+.hero-divider{
+  display:flex;align-items:center;gap:20px;justify-content:center;
+  margin:36px 0;opacity:0;animation:fadeUp 1s 0.6s forwards;
+}
+.hero-divider-line{width:80px;height:1px;background:linear-gradient(to right,transparent,var(--gold));}
+.hero-divider-line.right{background:linear-gradient(to left,transparent,var(--gold));}
+.hero-divider span{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);}
+.hero-sub{
+  font-size:13px;letter-spacing:2px;color:var(--muted);line-height:2;
+  opacity:0;animation:fadeUp 1s 0.7s forwards;
+}
+.hero-ctas{
+  display:flex;gap:20px;justify-content:center;margin-top:52px;
+  opacity:0;animation:fadeUp 1s 0.9s forwards;
+}
+.btn-gold{
+  background:var(--gold);color:var(--black);
+  padding:18px 48px;border:none;cursor:none;
+  font-family:'Outfit',sans-serif;font-size:11px;
+  letter-spacing:3px;text-transform:uppercase;font-weight:600;
+  transition:all 0.3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+.btn-gold:hover{background:var(--gold-lt);transform:translateY(-3px);}
+.btn-outline{
+  background:transparent;color:var(--cream);
+  padding:18px 48px;border:1px solid rgba(201,168,76,0.4);cursor:none;
+  font-family:'Outfit',sans-serif;font-size:11px;
+  letter-spacing:3px;text-transform:uppercase;font-weight:400;
+  transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px);}
+.hero-stats{
+  position:absolute;bottom:60px;left:0;right:0;
+  display:flex;justify-content:center;gap:80px;
+  opacity:0;animation:fadeUp 1s 1.1s forwards;
+}
+.hero-stat{text-align:center;}
+.hero-stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:42px;color:var(--gold);line-height:1;
+}
+.hero-stat-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+.hero-scroll{
+  position:absolute;right:60px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  opacity:0;animation:fadeIn 1s 1.4s forwards;
+}
+.scroll-text{
+  font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--muted);writing-mode:vertical-rl;
+}
+.scroll-bar{width:1px;height:60px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scroll-pulse 2s ease-in-out infinite;}
+@keyframes scroll-pulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* MARQUEE */
+.marquee{background:var(--gold);padding:13px 0;overflow:hidden;}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 30s linear infinite;}
+.marquee-item{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:15px;color:var(--black);padding:0 36px;
+}
+.marquee-dot{opacity:0.35;margin:0 4px;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* MEMBERSHIP */
+.membership{padding:120px 64px;background:var(--black);}
+.section-head{text-align:center;margin-bottom:80px;}
+.section-tag{
+  font-size:10px;letter-spacing:6px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;display:block;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,5vw,62px);font-weight:700;
+  line-height:1.1;
+}
+.section-title em{font-style:italic;color:var(--gold);}
+.plans-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;background:rgba(201,168,76,0.15);
+  max-width:1100px;margin:0 auto;
+}
+.plan{
+  background:var(--black2);padding:52px 40px;
+  position:relative;transition:background 0.4s;overflow:hidden;
+}
+.plan::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,transparent,var(--gold-dk),transparent);
+  transform:scaleX(0);transition:transform 0.4s;
+}
+.plan:hover{background:var(--black3);}
+.plan:hover::before{transform:scaleX(1);}
+.plan.featured{background:var(--black3);}
+.plan.featured::before{transform:scaleX(1);background:linear-gradient(to right,transparent,var(--gold),transparent);}
+.plan-badge{
+  display:inline-block;background:var(--gold);color:var(--black);
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:600;
+  padding:5px 14px;margin-bottom:32px;
+}
+.plan-name{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:700;margin-bottom:8px;
+}
+.plan-tagline{font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:36px;}
+.plan-price{
+  font-family:'Playfair Display',serif;
+  font-size:52px;color:var(--gold);line-height:1;margin-bottom:6px;
+}
+.plan-price sup{font-size:22px;vertical-align:top;margin-top:12px;display:inline-block;}
+.plan-period{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:40px;}
+.plan-divider{height:1px;background:rgba(201,168,76,0.15);margin-bottom:36px;}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:16px;margin-bottom:44px;}
+.plan-features li{font-size:13px;color:rgba(245,236,215,0.75);display:flex;align-items:center;gap:12px;}
+.plan-features li::before{
+  content:'◆';color:var(--gold);font-size:7px;flex-shrink:0;
+}
+.plan-features li.off{color:var(--muted);text-decoration:line-through;}
+.plan-features li.off::before{color:rgba(201,168,76,0.2);}
+.plan-btn{
+  width:100%;padding:16px;background:transparent;
+  border:1px solid rgba(201,168,76,0.3);color:var(--cream);
+  font-family:'Outfit',sans-serif;font-size:11px;
+  letter-spacing:3px;text-transform:uppercase;cursor:none;
+  transition:all 0.3s;font-weight:500;
+}
+.plan-btn:hover,.plan.featured .plan-btn{background:var(--gold);border-color:var(--gold);color:var(--black);}
+.plan.featured .plan-btn:hover{background:var(--gold-lt);}
+
+/* TRAINERS */
+.trainers{padding:120px 64px;background:var(--black2);}
+.trainers-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:32px;max-width:1100px;margin:0 auto;
+}
+.trainer-card{position:relative;overflow:hidden;group:true;}
+.trainer-visual{
+  height:360px;position:relative;overflow:hidden;
+  background:var(--black3);
+}
+.trainer-visual-inner{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:90px;
+  transition:transform 0.5s ease;
+}
+.trainer-card:hover .trainer-visual-inner{transform:scale(1.05);}
+.trainer-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,8,8,0.95) 0%,rgba(8,8,8,0.2) 60%,transparent 100%);
+}
+.trainer-visual-bg{
+  position:absolute;inset:0;
+  transition:opacity 0.4s;opacity:0.4;
+}
+.trainer-card:hover .trainer-visual-bg{opacity:0.6;}
+.trainer-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:28px 28px 24px;
+}
+.trainer-name{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;margin-bottom:4px;
+}
+.trainer-role{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
+.trainer-stats{
+  display:flex;gap:24px;margin-top:16px;padding-top:16px;
+  border-top:1px solid rgba(201,168,76,0.2);
+}
+.trainer-stat span:first-child{
+  font-family:'Playfair Display',serif;
+  font-size:20px;color:var(--gold);display:block;
+}
+.trainer-stat span:last-child{font-size:10px;letter-spacing:1px;color:var(--muted);}
+.trainer-tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.trainer-tag{
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  border:1px solid rgba(201,168,76,0.3);color:var(--muted);
+  padding:4px 10px;
+}
+.trainer-card:hover .trainer-tag{border-color:rgba(201,168,76,0.6);color:var(--gold-lt);}
+
+/* CONTACT */
+.contact{
+  padding:120px 64px;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,168,76,0.04) 0%,transparent 70%),
+    var(--black);
+  display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start;
+  max-width:1200px;margin:0 auto;
+}
+.contact-info{}
+.contact-detail{display:flex;gap:20px;align-items:flex-start;margin-bottom:36px;}
+.contact-icon{
+  width:48px;height:48px;border:1px solid rgba(201,168,76,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+  transition:all 0.3s;
+}
+.contact-detail:hover .contact-icon{background:var(--gold);border-color:var(--gold);}
+.contact-detail-text h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.contact-detail-text p{font-size:14px;color:rgba(245,236,215,0.7);line-height:1.7;}
+.contact-form{display:flex;flex-direction:column;gap:18px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:8px;}
+.form-group label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.form-group input,.form-group select,.form-group textarea{
+  background:rgba(201,168,76,0.05);
+  border:1px solid rgba(201,168,76,0.15);
+  color:var(--cream);padding:15px 18px;
+  font-family:'Outfit',sans-serif;font-size:13px;
+  outline:none;transition:border-color 0.3s;
+  appearance:none;resize:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--gold);
+}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted);}
+
+/* FOOTER */
+footer{
+  background:var(--black2);
+  border-top:1px solid rgba(201,168,76,0.1);
+  padding:64px;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:30px;letter-spacing:6px;color:var(--gold);margin-bottom:16px;
+}
+.footer-logo span{font-style:italic;}
+.footer-tagline{font-size:13px;color:var(--muted);line-height:1.9;max-width:220px;}
+.footer-col h4{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.footer-col ul li{font-size:13px;color:var(--muted);cursor:default;transition:color 0.2s;}
+.footer-col ul li:hover{color:var(--cream);}
+.footer-bottom{
+  background:var(--black);padding:20px 64px;
+  border-top:1px solid rgba(201,168,76,0.06);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-bottom p{font-size:11px;color:var(--muted);}
+.footer-gold-line{height:2px;background:linear-gradient(to right,var(--gold-dk),var(--gold),var(--gold-lt),var(--gold),var(--gold-dk));}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:20px 24px;}
+  .nav-links{display:none;}
+  .hero-stats{gap:36px;}
+  .membership{padding:80px 24px;}
+  .plans-grid{grid-template-columns:1fr;}
+  .trainers{padding:80px 24px;}
+  .trainers-grid{grid-template-columns:1fr;}
+  .contact{grid-template-columns:1fr;padding:80px 24px;gap:60px;}
+  footer{grid-template-columns:1fr 1fr;padding:40px 24px;}
+  .footer-bottom{padding:16px 24px;flex-direction:column;gap:8px;}
+  .hero-scroll{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- DEMO TOP BANNER -->
+<div style="
+  position:fixed;top:0;left:0;right:0;z-index:9999;
+  background:linear-gradient(90deg,#C9A84C,#E8C96A,#C9A84C);
+  color:#080808;text-align:center;padding:10px;
+  font-family:'Outfit',sans-serif;font-size:12px;
+  letter-spacing:3px;font-weight:700;text-transform:uppercase;
+  box-shadow:0 2px 20px rgba(201,168,76,0.5);
+">
+  ⭐ DEMO WEBSITE — Aapke Gym Ka Naam Yahan Aayega &nbsp;|&nbsp; Interested? WhatsApp: +91 XXXXX XXXXX &nbsp;|&nbsp; ⭐ DEMO WEBSITE ⭐
+</div>
+
+<!-- DEMO CORNER CARD -->
+<div style="
+  position:fixed;bottom:30px;right:30px;z-index:9998;
+  border:2px solid rgba(201,168,76,0.7);
+  background:rgba(8,8,8,0.92);
+  backdrop-filter:blur(10px);
+  padding:16px 22px;
+  font-family:'Outfit',sans-serif;
+  text-align:center;
+  box-shadow:0 0 30px rgba(201,168,76,0.2);
+">
+  <div style="font-size:9px;letter-spacing:4px;color:#C9A84C;text-transform:uppercase;">Demo Made By</div>
+  <div style="font-size:16px;font-weight:700;color:#fff;margin:6px 0 2px;letter-spacing:1px;">[Your Name]</div>
+  <div style="font-size:9px;color:#888;letter-spacing:2px;text-transform:uppercase;">Web Developer · Noida</div>
+  <div style="margin-top:10px;background:linear-gradient(90deg,#C9A84C,#E8C96A);color:#080808;font-size:10px;font-weight:700;letter-spacing:2px;padding:6px 14px;">
+    STARTING ₹8,000
+  </div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">[GYM<span> NAME]</span></div>
+  <ul class="nav-links">
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#trainers">Trainers</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Join Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. [YEAR] &nbsp;·&nbsp; [Your City], India &nbsp;·&nbsp; Elite Fitness</p>
+    <h1 class="hero-title">
+      <span class="line1">FORGE YOUR</span>
+      <span class="line2">Legacy</span>
+    </h1>
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <span>Premium Fitness Club</span>
+      <div class="hero-divider-line right"></div>
+    </div>
+    <p class="hero-sub">Lorem ipsum dolor sit amet, consectetur &nbsp;·&nbsp; [Your Tagline Goes Here]</p>
+    <div class="hero-ctas">
+      <button class="btn-gold" onclick="document.getElementById('membership').scrollIntoView({behavior:'smooth'})">View Memberships</button>
+      <a href="#trainers" class="btn-outline">Meet Our Trainers</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">XX<span style="font-size:24px;color:var(--gold-lt)">+</span></div>
+      <div class="hero-stat-label">[Members Trained]</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">XX</div>
+      <div class="hero-stat-label">[Expert Trainers]</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">X<span style="font-size:24px;color:var(--gold-lt)">★</span></div>
+      <div class="hero-stat-label">[Google Rating]</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">X</div>
+      <div class="hero-stat-label">[Years of Excellence]</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-text">Scroll Down</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Strength Training <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Olympic Lifting <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Personal Training <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Cardio Zone <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Yoga & Mobility <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Nutrition Coaching <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">MMA & Boxing <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Steam & Recovery <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Strength Training <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Olympic Lifting <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Personal Training <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Cardio Zone <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Yoga & Mobility <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Nutrition Coaching <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">MMA & Boxing <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Steam & Recovery <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- MEMBERSHIP -->
+<section class="membership" id="membership">
+  <div class="section-head">
+    <span class="section-tag">Membership Plans</span>
+    <h2 class="section-title">Choose Your <em>Journey</em></h2>
+  </div>
+  <div class="plans-grid">
+    <!-- SILVER -->
+    <div class="plan">
+      <div class="plan-badge" style="background:var(--black4);color:var(--muted);border:1px solid rgba(201,168,76,0.2);">Silver</div>
+      <div class="plan-name">Essential</div>
+      <div class="plan-tagline">[Begin your transformation]</div>
+      <div class="plan-price"><sup>₹</sup>[X,XXX]</div>
+      <div class="plan-period">per month</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>[Lorem ipsum benefit one]</li>
+        <li>[Locker room & shower]</li>
+        <li>[Group fitness classes]</li>
+        <li>[Fitness assessment]</li>
+        <li class="off">[Personal training sessions]</li>
+        <li class="off">[Nutrition consultation]</li>
+        <li class="off">[Steam room access]</li>
+      </ul>
+      <button class="plan-btn">Get Started</button>
+    </div>
+    <!-- GOLD — FEATURED -->
+    <div class="plan featured">
+      <div class="plan-badge">⭐ Most Popular</div>
+      <div class="plan-name">Gold</div>
+      <div class="plan-tagline">[The complete experience]</div>
+      <div class="plan-price"><sup>₹</sup>[X,XXX]</div>
+      <div class="plan-period">per month</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>[Full gym floor access]</li>
+        <li>[Locker room & shower]</li>
+        <li>[Unlimited group classes]</li>
+        <li>[X personal training sessions]</li>
+        <li>[Nutrition consultation]</li>
+        <li>[Steam room access]</li>
+        <li>[Guest pass (X/month)]</li>
+      </ul>
+      <button class="plan-btn">Join Gold</button>
+    </div>
+    <!-- PLATINUM -->
+    <div class="plan">
+      <div class="plan-badge" style="background:linear-gradient(135deg,#2a2a2a,#3a3a3a);color:var(--cream);border:1px solid rgba(201,168,76,0.4);">Platinum</div>
+      <div class="plan-name">Elite</div>
+      <div class="plan-tagline">[Uncompromising excellence]</div>
+      <div class="plan-price"><sup>₹</sup>[X,XXX]</div>
+      <div class="plan-period">per month</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>[Everything in Gold]</li>
+        <li>[Unlimited personal training]</li>
+        <li>[Custom nutrition plan]</li>
+        <li>[Private locker]</li>
+        <li>[Priority class booking]</li>
+        <li>[Monthly body composition]</li>
+        <li>[Unlimited guest passes]</li>
+      </ul>
+      <button class="plan-btn">Go Elite</button>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section class="trainers" id="trainers">
+  <div class="section-head">
+    <span class="section-tag">Our Experts</span>
+    <h2 class="section-title">World-Class <em>Trainers</em></h2>
+  </div>
+  <div class="trainers-grid">
+    <div class="trainer-card">
+      <div class="trainer-visual">
+        <div class="trainer-visual-bg" style="background:linear-gradient(135deg,#1a0a00,#3a1a00);"></div>
+        <div class="trainer-visual-inner">💪</div>
+        <div class="trainer-overlay"></div>
+        <div class="trainer-info">
+          <div class="trainer-name">[Trainer Name]</div>
+          <div class="trainer-role">[Head Strength Coach]</div>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><span>XX+</span><span>Years Exp.</span></div>
+            <div class="trainer-stat"><span>XXX+</span><span>Clients</span></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">[Specialty 1]</span>
+            <span class="trainer-tag">[Specialty 2]</span>
+            <span class="trainer-tag">[Specialty 3]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-visual">
+        <div class="trainer-visual-bg" style="background:linear-gradient(135deg,#001a10,#003a20);"></div>
+        <div class="trainer-visual-inner">🥋</div>
+        <div class="trainer-overlay"></div>
+        <div class="trainer-info">
+          <div class="trainer-name">[Trainer Name]</div>
+          <div class="trainer-role">[Functional & HIIT Specialist]</div>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><span>XX+</span><span>Years Exp.</span></div>
+            <div class="trainer-stat"><span>XXX+</span><span>Clients</span></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">[Specialty 1]</span>
+            <span class="trainer-tag">[Specialty 2]</span>
+            <span class="trainer-tag">[Specialty 3]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-visual">
+        <div class="trainer-visual-bg" style="background:linear-gradient(135deg,#0a001a,#1a003a);"></div>
+        <div class="trainer-visual-inner">🧘</div>
+        <div class="trainer-overlay"></div>
+        <div class="trainer-info">
+          <div class="trainer-name">[Trainer Name]</div>
+          <div class="trainer-role">[Nutrition & Body Composition]</div>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><span>XX+</span><span>Years Exp.</span></div>
+            <div class="trainer-stat"><span>XXX+</span><span>Clients</span></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">[Specialty 1]</span>
+            <span class="trainer-tag">[Specialty 2]</span>
+            <span class="trainer-tag">[Specialty 3]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding:120px 0;background:var(--black);">
+  <div style="text-align:center;margin-bottom:80px;padding:0 64px;">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="section-title">Start Your <em>Journey</em></h2>
+  </div>
+  <div class="contact">
+    <div class="contact-info">
+      <p style="font-size:15px;color:rgba(245,236,215,0.6);line-height:1.9;margin-bottom:52px;">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+      </p>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail-text">
+          <h4>Location</h4>
+          <p>[Your Gym Address Here]<br/>[Landmark / Area Name]</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📱</div>
+        <div class="contact-detail-text">
+          <h4>WhatsApp & Call</h4>
+          <p>+91 XXXXX XXXXX<br/>Available [Opening Hours] daily</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-detail-text">
+          <h4>Gym Hours</h4>
+          <p>[Monday – Saturday]: [5:30AM – 11PM]<br/>[Sunday]: [7AM – 8PM]</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Lorem Ipsum (Your Name)"/>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Interested In</label>
+          <select>
+            <option>Essential Membership — ₹1,999/mo</option>
+            <option>Gold Membership — ₹3,499/mo</option>
+            <option>Elite Membership — ₹5,999/mo</option>
+            <option>Personal Training</option>
+            <option>Just want to visit first</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Goal</label>
+          <textarea rows="4" placeholder="Tell us your fitness goal — weight loss, muscle gain, endurance..."></textarea>
+        </div>
+        <button class="btn-gold" style="width:100%;padding:20px;font-size:12px;">Book a Free Trial Session →</button>
+        <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:4px;">No commitment required. First session is on us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-gold-line"></div>
+<footer>
+  <div>
+    <div class="footer-logo">[GYM<span> NAME]</span></div>
+    <p class="footer-tagline">Lorem ipsum dolor sit amet consectetur. [Your gym's tagline and description goes here.]</p>
+  </div>
+  <div class="footer-col">
+    <h4>Explore</h4>
+    <ul>
+      <li>Membership Plans</li><li>Group Classes</li><li>Personal Training</li><li>Nutrition Plans</li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Visit Us</h4>
+    <ul>
+      <li>[Your Area, City]</li><li>[Near Landmark]</li><li>[Mon–Sat Timings]</li><li>[Sun Timings]</li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Connect</h4>
+    <ul>
+      <li>Instagram</li><li>WhatsApp</li><li>Google Maps</li><li>YouTube</li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 [Your Gym Name]. All rights reserved.</p>
+  <p style="color:rgba(201,168,76,0.6);">⭐ Demo site built by [Your Name] · Web Developer, Noida · +91 XXXXX XXXXX</p>
+</div>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top  = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('button,a,.plan,.trainer-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    ring.style.width = '60px'; ring.style.height = '60px';
+    cursor.style.transform = 'translate(-50%,-50%) scale(1.5)';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.width = '36px'; ring.style.height = '36px';
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+  });
+});
+
+// Gold particles
+const pc = document.getElementById('particles');
+for(let i = 0; i < 28; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.cssText = `
+    left:${Math.random()*100}%;
+    bottom:${Math.random()*20}%;
+    --drift:${(Math.random()-0.5)*120}px;
+    animation-duration:${6+Math.random()*10}s;
+    animation-delay:${Math.random()*8}s;
+    width:${1+Math.random()*2}px;
+    height:${1+Math.random()*2}px;
+    opacity:${0.3+Math.random()*0.6};
+  `;
+  pc.appendChild(p);
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {threshold: 0.1});
+document.querySelectorAll('.plan,.trainer-card,.contact-detail').forEach(el => {
+  el.style.cssText += 'opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
